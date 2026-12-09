@@ -109,16 +109,11 @@ ESLT and CAH are the two largest holdings (about 20% each). We exclude ESLT, CAH
 
 All three portfolios remain feasible with 9 stocks. Most of the freed weight moves to CVS, with smaller increases in WPM, AVGO and FIX. Losing ESLT costs more risk than losing CAH. The realized returns cover only three months and are a supplemental observation, not a test of the model.
 
-### Higher Stock Volatility (`what_if_analysis.ipynb`)
-
-We multiply every stock's standard deviation by 1.25 (the covariance matrix by 1.25²), keeping the expected returns, correlations and the recommended weights unchanged, with no re-optimization. The portfolio's monthly standard deviation rises from 4.33% to 5.41% and its 95% CVaR from 5.93% to 8.16% (+2.23 pp).
-
 ## Repository Contents
 
 | File | Description |
 |---|---|
 | `model.ipynb` | Main notebook: Gurobi optimization model, optimal weights, sanity checks, out-of-sample evaluation, sensitivity analysis, Monte Carlo simulation, and what-if analysis of the return requirement. |
-| `what_if_analysis.ipynb` | Additional what-if analyses: excluding ESLT and/or CAH, and a 25% increase in stock volatility. Runs `model.ipynb` first. |
 | `selected_monthly_return.csv` | Monthly returns for the 37 candidate stocks (January 2021–March 2026) and their historical mean returns. |
 | `covariance_matrix.csv` | 37 × 37 sample covariance matrix estimated using 60 monthly observations. |
 | `SP500_monthly_202001_202603.csv` | S&P 500 monthly returns used for the benchmark. |
