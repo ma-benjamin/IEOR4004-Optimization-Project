@@ -87,27 +87,12 @@ The model's CVaR relies on jointly Normal returns. Keeping the optimal portfolio
 
 If returns have fatter tails than the Normal distribution, the model underestimates tail risk by about 2% to 15%, depending on the degrees of freedom ν (3 to 30). The bootstrap does not show heavier tails over 2021–2025, but it is optimistic because the portfolio was optimized on the same months, and its 95% CVaR rests on only 3 months. The simulation is checked against closed-form CVaR values and Monte Carlo standard errors.
 
-## What-if Analysis
-
-### Higher Return Requirement (`model.ipynb`)
+## What-if Analysis: Higher Return Requirement
 
 We raise the minimum expected return b step by step and re-solve the model:
 - Up to b = 3.0043% (the expected return of the recommended portfolio), the recommended portfolio stays optimal and the CVaR stays at 5.93%: the return constraint is not binding.
 - Above that level, the return constraint binds and the CVaR rises at an accelerating rate (6.33% at b = 3.50%, 8.16% at 4.00%, 12.40% at 4.50%). By b = 4.50%, BABA, CVS, FIX, WPM and AVGO have left the portfolio and PLTR, CLS, KGC and NRG have entered.
 - The highest feasible requirement is b = 4.73%, reached only by holding LITE, PLTR, CLS, INSM and NRG at 20% each (CVaR 16.93%).
-
-### Key Holdings Unavailable (`what_if_analysis.ipynb`)
-
-ESLT and CAH are the two largest holdings (about 20% each). We exclude ESLT, CAH, or both at portfolio formation and re-optimize, keeping all other constraints (return floor b, 20% weight cap, 0.40 correlation threshold):
-
-| Scenario | Monthly 95% CVaR | Change vs. baseline | Jan–Mar 2026 buy-and-hold return |
-|---|---|---|---|
-| Baseline | 5.93% | — | 10.56% |
-| Exclude ESLT | 6.76% | +0.83 pp | 1.47% |
-| Exclude CAH | 6.49% | +0.56 pp | 11.08% |
-| Exclude ESLT and CAH | 7.63% | +1.70 pp | 1.38% |
-
-All three portfolios remain feasible with 9 stocks. Most of the freed weight moves to CVS, with smaller increases in WPM, AVGO and FIX. Losing ESLT costs more risk than losing CAH. The realized returns cover only three months and are a supplemental observation, not a test of the model.
 
 ## Repository Contents
 
@@ -143,9 +128,8 @@ Realized stock returns from January to March 2026 are used to evaluate the optim
 1. Install Python 3 with `numpy`, `pandas`, `scipy`, `matplotlib`, `gurobipy` and Jupyter. Gurobi requires a license (a free academic license is available).
 2. Open `model.ipynb` from the repository folder, so that the CSV files are found with relative paths.
 3. Run all cells in order. The Monte Carlo cells use a fixed random seed, so their results are reproducible. The notebook regenerates the CSV and PNG result files listed above.
-4. For the additional what-if analyses, open `what_if_analysis.ipynb` in the same folder and run all cells. Its first cell runs `model.ipynb` (with its output hidden), so it also regenerates the same CSV and PNG files.
 
-The results in this README come from the outputs saved in the committed notebooks (the `model.ipynb` run used Gurobi 11.0.3). Running on another Gurobi version or machine can change the last decimal places (for example, an expected return of 3.0044% instead of 3.0043%), because the solver stops within its default optimality tolerance.
+The results in this README come from the outputs saved in the committed notebook (the `model.ipynb` run used Gurobi 11.0.3). Running on another Gurobi version or machine can change the last decimal places (for example, an expected return of 3.0044% instead of 3.0043%), because the solver stops within its default optimality tolerance.
 
 ## Data Source
 
